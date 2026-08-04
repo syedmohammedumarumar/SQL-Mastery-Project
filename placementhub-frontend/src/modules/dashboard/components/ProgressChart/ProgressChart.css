@@ -1,0 +1,63 @@
+.progress-chart-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chart-stat {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #10b981;
+  background-color: rgba(16, 185, 129, 0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.chart-wrapper {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.5rem;
+  width: 100%;
+  height: 100%;
+}
+
+.chart-node-group {
+  cursor: pointer;
+}
+
+.chart-node-group circle {
+  transition: r 0.2s ease, stroke-width 0.2s ease;
+}
+
+.chart-hover-ring {
+  transition: opacity 0.2s ease;
+}
+
+.chart-node-group:hover circle:first-child {
+  r: 7;
+  stroke-width: 3.5;
+}
+
+.chart-node-group:hover .chart-hover-ring {
+  opacity: 0.2;
+}
+
+.chart-node-val {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.chart-node-group:hover .chart-node-val {
+  opacity: 1;
+  transform: translateY(0);
+}

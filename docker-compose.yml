@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # MySQL Database Service
+  placementhub-db:
+    image: mysql:8.0.36
+    container_name: placementhub-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: placementhub_db
+      MYSQL_ROOT_PASSWORD: mysql123#
+      MYSQL_USER: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - placementhub-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pmysql123#"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # Spring Boot Backend API Service
+  placementhub-backend:
+    build:
+      context: ./placementhub-backend
+      dockerfile: Dockerfile
+    container_name: placementhub-backend
+    restart: always
+    depends_on:
+      placementhub-db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:mysql://placementhub-db:3306/placementhub_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: root
+      DB_PASSWORD: mysql123#
+      CLOUDINARY_CLOUD_NAME: demo_cloud
+      CLOUDINARY_API_KEY: "1234567890"
+      CLOUDINARY_API_SECRET: demo_secret
+      JWT_SECRET: 9a2f8c4e7b1d3f5a6b8c0d2e4f6a8c1d3f5a7b9c1d3f5a7b9c1d3f5a7b9c1d3f
+      JWT_EXPIRATION_MS: "86400000"
+    networks:
+      - placementhub-network
+
+volumes:
+  mysql-data:
+    driver: local
+
+networks:
+  placementhub-network:
+    driver: bridge

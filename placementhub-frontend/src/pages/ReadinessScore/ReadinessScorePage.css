@@ -1,0 +1,477 @@
+/* ReadinessScorePage.css — Full premium redesign */
+
+/* ── Container ── */
+.rsp-container {
+  padding: 2rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  animation: rspFadeIn 0.5s ease-out both;
+}
+
+@keyframes rspFadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Header ── */
+.rsp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.rsp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rsp-header-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #6366f1, #a78bfa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+}
+
+.rsp-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(135deg, var(--text-primary), #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.rsp-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+  margin-top: 2px;
+}
+
+.rsp-refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(99,102,241,0.12);
+  color: #818cf8;
+  border: 1px solid rgba(99,102,241,0.25);
+  border-radius: 10px;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.rsp-refresh-btn:hover:not(:disabled) {
+  background: rgba(99,102,241,0.2);
+  transform: translateY(-1px);
+}
+.rsp-refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.rsp-refresh-btn.spinning svg {
+  animation: spinIcon 0.8s linear infinite;
+}
+@keyframes spinIcon {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Shared Card ── */
+.rsp-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.75rem;
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.2s;
+}
+.rsp-card:hover {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+}
+
+.rsp-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 1.25rem 0;
+}
+
+.rsp-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+.rsp-section-icon { color: #818cf8; }
+.rsp-section-header .rsp-card-title { margin: 0; }
+
+/* ── Top Row ── */
+.rsp-top-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* ── Score Card ── */
+.rsp-score-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.rsp-gauge-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.rsp-gauge-svg { overflow: visible; }
+
+.rsp-gauge-score {
+  font-size: 2.2rem;
+  font-weight: 800;
+  fill: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+.rsp-gauge-label {
+  font-size: 0.72rem;
+  fill: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+.rsp-rating-pill {
+  background: linear-gradient(135deg, #6366f1, #a78bfa);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.rsp-score-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+.rsp-score-desc strong { color: #818cf8; }
+
+.rsp-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ── Stats Column ── */
+.rsp-stats-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.rsp-stat-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.rsp-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.rsp-stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rsp-stat-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.rsp-stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* ── Activity Card ── */
+.rsp-activity-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  box-shadow: var(--card-shadow);
+}
+
+.rsp-activity-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem 0;
+}
+
+.rsp-activity-list {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.rsp-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rsp-activity-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(99,102,241,0.12);
+  color: #818cf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rsp-activity-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.rsp-activity-time {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ── Skill Breakdown ── */
+.rsp-skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 2.5rem;
+}
+
+.rsp-skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rsp-skill-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rsp-skill-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.rsp-skill-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rsp-skill-trend {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #22c55e;
+  background: rgba(34,197,94,0.12);
+  padding: 0.1rem 0.4rem;
+  border-radius: 99px;
+}
+
+.rsp-skill-pct {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 38px;
+  text-align: right;
+}
+
+.rsp-skill-track {
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.rsp-skill-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+/* ── Company Readiness ── */
+.rsp-company-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.rsp-company-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.rsp-company-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.rsp-company-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rsp-company-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.rsp-company-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.rsp-company-score-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rsp-company-score-val {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rsp-company-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 99px;
+}
+
+.rsp-company-track {
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.rsp-company-fill {
+  height: 100%;
+  border-radius: 99px;
+}
+
+.rsp-company-action {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.rsp-view-tips-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #6366f1, #a78bfa);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 0.5rem 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  width: 100%;
+  margin-top: auto;
+}
+.rsp-view-tips-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .rsp-top-row {
+    grid-template-columns: 1fr;
+  }
+  .rsp-score-card {
+    max-width: 360px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .rsp-skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .rsp-container { padding: 1rem; gap: 1rem; }
+  .rsp-card { padding: 1.25rem; }
+  .rsp-company-grid { grid-template-columns: 1fr 1fr; }
+  .rsp-title { font-size: 1.3rem; }
+}
+
+@media (max-width: 420px) {
+  .rsp-company-grid { grid-template-columns: 1fr; }
+}

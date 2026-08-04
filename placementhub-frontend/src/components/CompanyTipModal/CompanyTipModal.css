@@ -1,0 +1,217 @@
+/* ── CompanyTipModal.css ── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: overlayFadeIn 0.2s ease;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-card {
+  background: linear-gradient(145deg, #1e2235, #252b40);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  width: min(520px, 94vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: modalSlideUp 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 0;
+}
+
+@keyframes modalSlideUp {
+  from { transform: translateY(40px) scale(0.95); opacity: 0; }
+  to   { transform: translateY(0) scale(1);       opacity: 1; }
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-icon {
+  color: #7c6fef;
+}
+
+.modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #e8ecf5;
+  margin: 0;
+}
+
+.modal-close-btn {
+  background: rgba(255,255,255,0.06);
+  border: none;
+  color: #9ca3af;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.modal-close-btn:hover {
+  background: rgba(239,68,68,0.15);
+  color: #ef4444;
+}
+
+/* Score bar */
+.modal-score-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+}
+
+.modal-score-label {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  white-space: nowrap;
+  min-width: 130px;
+}
+
+.modal-progress-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.modal-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c6fef, #a78bfa);
+  border-radius: 99px;
+  transition: width 0.8s ease;
+}
+
+.modal-score-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #a78bfa;
+  min-width: 38px;
+  text-align: right;
+}
+
+/* Action box */
+.modal-action-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(124,111,239,0.12);
+  border: 1px solid rgba(124,111,239,0.25);
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 0 24px 16px;
+  color: #c4b8ff;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Tips */
+.modal-tips {
+  padding: 0 24px 8px;
+}
+
+.modal-tips-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e8ecf5;
+  margin-bottom: 14px;
+}
+
+.modal-tips-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-tip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  color: #c9d1e0;
+  line-height: 1.55;
+  transition: background 0.2s;
+}
+.modal-tip-item:hover {
+  background: rgba(255,255,255,0.07);
+}
+
+.tip-index {
+  background: linear-gradient(135deg, #7c6fef, #a78bfa);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 50%;
+  min-width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Footer */
+.modal-footer {
+  padding: 18px 24px 22px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-dismiss-btn {
+  background: linear-gradient(135deg, #7c6fef, #a78bfa);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.modal-dismiss-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+.modal-dismiss-btn:active {
+  transform: translateY(0);
+}
+
+/* Scrollbar */
+.modal-card::-webkit-scrollbar { width: 5px; }
+.modal-card::-webkit-scrollbar-track { background: transparent; }
+.modal-card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }

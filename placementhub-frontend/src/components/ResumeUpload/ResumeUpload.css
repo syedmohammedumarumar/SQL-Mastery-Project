@@ -1,0 +1,24 @@
+.resume-upload {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  margin: auto;
+}
+
+.resume-upload h3 {
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.resume-upload .loading {
+  color: var(--primary-color);
+  margin-top: 0.5rem;
+}
+
+.resume-upload .error {
+  color: #ff6b6b;
+  margin-top: 0.5rem;
+}

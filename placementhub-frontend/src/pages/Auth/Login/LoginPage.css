@@ -1,0 +1,184 @@
+.login-page {
+  width: 100%;
+}
+
+.login-card-box {
+  background: var(--bg-primary, #111827);
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-xl, 16px);
+  padding: 2.25rem 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.login-header {
+  margin-bottom: 2rem;
+}
+
+.login-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #818cf8;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.login-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-primary, #f8fafc);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.35rem;
+}
+
+.login-subtitle {
+  color: var(--text-secondary, #94a3b8);
+  font-size: 0.875rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.login-form-group {
+  width: 100%;
+}
+
+/* Password Toggle Button */
+.password-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  border-radius: 6px;
+  color: var(--text-muted, #64748b);
+  transition: all 0.2s ease;
+  outline: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.password-toggle-btn:hover {
+  color: var(--text-primary, #f8fafc);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Options Row */
+.login-options {
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0.5rem 0 0.25rem 0;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-me-checkbox {
+  appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--border-color, #334155);
+  border-radius: 4px;
+  background-color: var(--bg-secondary, #0f172a);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.remember-me-checkbox::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em var(--primary, #6366f1);
+  transform-origin: center;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.remember-me-checkbox:checked {
+  border-color: var(--primary, #6366f1);
+  background-color: rgba(99, 102, 241, 0.15);
+}
+
+.remember-me-checkbox:checked::before {
+  transform: scale(1);
+}
+
+.remember-me-text {
+  color: var(--text-secondary, #94a3b8);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.forgot-password-link {
+  color: var(--primary, #818cf8);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.forgot-password-link:hover {
+  color: var(--primary-hover, #a78bfa);
+  text-decoration: underline;
+}
+
+/* Submit button adjustment */
+.login-submit-btn {
+  margin-top: 0.5rem;
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md, 10px);
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  transition: all 0.25s ease;
+}
+
+.login-submit-btn:hover {
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+  transform: translateY(-1px);
+}
+
+/* Footer / Signup link */
+.login-footer {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  font-size: 0.875rem;
+  color: var(--text-secondary, #94a3b8);
+  text-align: center;
+}
+
+.register-link {
+  color: var(--primary, #818cf8);
+  font-weight: 700;
+  transition: color 0.2s ease;
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+
+.register-link:hover {
+  color: var(--primary-hover, #a78bfa);
+  text-decoration: underline;
+}

@@ -1,0 +1,56 @@
+.error-state-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(244, 63, 94, 0.15); /* Light red tint */
+  background-color: var(--bg-primary);
+  text-align: center;
+  width: 100%;
+}
+
+.error-state-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 400px;
+  gap: 1rem;
+}
+
+.error-state-icon {
+  color: var(--accent);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.error-state-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.error-state-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.error-state-details {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  font-size: 0.8125rem;
+  font-family: monospace;
+  overflow-x: auto;
+  max-width: 100%;
+  color: var(--accent);
+}
+
+.error-state-action {
+  margin-top: 0.5rem;
+}

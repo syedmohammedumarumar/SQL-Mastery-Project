@@ -1,0 +1,25 @@
+/* src/pages/Error/NotFoundPage.css */
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  text-align: center;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+}
+
+.not-found-page h1 {
+  font-size: 6rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.not-found-page p {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+}

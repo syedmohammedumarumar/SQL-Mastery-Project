@@ -1,0 +1,118 @@
+.dashboard-container {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.dashboard-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+/* Bento Grid areas for Desktop */
+.welcome-section {
+  grid-column: span 8;
+}
+
+.readiness-section {
+  grid-column: span 4;
+}
+
+.actions-section {
+  grid-column: span 8;
+}
+
+.chart-section {
+  grid-column: span 4;
+}
+
+.activity-section {
+  grid-column: span 6;
+}
+
+.notifications-section {
+  grid-column: span 6;
+}
+
+/* Skeleton Loading styles */
+.skeleton-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.skeleton-box {
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 25%,
+    var(--bg-tertiary) 50%,
+    var(--bg-secondary) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s infinite linear;
+  border-radius: var(--radius-sm);
+  width: 100%;
+}
+
+.skeleton-text {
+  height: 14px;
+  margin-bottom: 0.75rem;
+}
+
+.skeleton-title {
+  height: 22px;
+  margin-bottom: 1.25rem;
+  border-radius: 6px;
+}
+
+@keyframes loading-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .welcome-section {
+    grid-column: span 12;
+  }
+  .readiness-section {
+    grid-column: span 6;
+  }
+  .chart-section {
+    grid-column: span 6;
+  }
+  .actions-section {
+    grid-column: span 12;
+  }
+  .activity-section {
+    grid-column: span 6;
+  }
+  .notifications-section {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .welcome-section,
+  .readiness-section,
+  .chart-section,
+  .actions-section,
+  .activity-section,
+  .notifications-section {
+    grid-column: span 12;
+  }
+}

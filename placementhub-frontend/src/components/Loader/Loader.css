@@ -1,0 +1,67 @@
+/* ─── Dual-ring Loader ────────────────────────────── */
+.loader {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Outer spinning ring */
+.loader::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--primary);
+  border-right-color: rgba(var(--primary-rgb), 0.4);
+  animation: spin 0.9s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+}
+
+/* Inner counter-spinning ring */
+.loader::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-bottom-color: var(--secondary);
+  animation: spin 0.7s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite reverse;
+}
+
+/* ─── Size Variants ───────────────────────────────── */
+.loader-sm {
+  width: 24px;
+  height: 24px;
+}
+.loader-sm::before { border-width: 2px; }
+.loader-sm::after  { inset: 4px; border-width: 1.5px; }
+
+.loader-md {
+  width: 48px;
+  height: 48px;
+}
+
+.loader-lg {
+  width: 72px;
+  height: 72px;
+}
+.loader-lg::before { border-width: 5px; }
+.loader-lg::after  { inset: 9px; border-width: 3px; }
+
+/* ─── Full-screen Overlay ─────────────────────────── */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-out both;
+}
+

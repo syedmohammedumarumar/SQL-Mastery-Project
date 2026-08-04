@@ -1,0 +1,36 @@
+.disc-details-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.disc-details-hero {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.disc-replies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.disc-reply-item {
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.disc-reply-item.admin-reply {
+  border-left: 3px solid var(--primary);
+  background-color: var(--primary-light);
+}
